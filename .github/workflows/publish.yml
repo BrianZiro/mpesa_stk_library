@@ -3,7 +3,7 @@ name: Publish M-Pesa STK Library
 on:
   push:
     tags:
-      - "v*"   # runs when you push a version tag like v0.1.0
+      - "v0.1.0*"   
 
 jobs:
   build:

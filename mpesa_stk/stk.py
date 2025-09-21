@@ -4,15 +4,18 @@ from datetime import datetime
 from requests.auth import HTTPBasicAuth
 
 class MpesaSTK:
-    def __init__(self, consumer_key, consumer_secret, shortcode, passkey, callback_url):
+   def __init__(self, consumer_key, consumer_secret, shortcode, passkey, callback_url=None):
+        # If user does not pass callback_url, use default
+        if callback_url is None:
+            callback_url = "https://sandbox.safaricom.co.ke/mpesa/callback"  
+            # or your preferred default test URL
+
         self.consumer_key = consumer_key
         self.consumer_secret = consumer_secret
         self.shortcode = shortcode
         self.passkey = passkey
         self.callback_url = callback_url
-        self.base_url = "https://sandbox.safaricom.co.ke"  # Sandbox for testing
-
-    def get_access_token(self):
+def get_access_token(self):
         """
         Step 1: Get access token from Safaricom API
         """
@@ -21,7 +24,7 @@ class MpesaSTK:
         access_token = response.json().get("access_token")
         return access_token
 
-    def lipa_na_mpesa_online(self, phone_number, amount, account_reference="TestPayment", transaction_desc="Payment"):
+def lipa_na_mpesa_online(self, phone_number, amount, account_reference="TestPayment", transaction_desc="Payment"):
         """
         Step 2: Make STK Push request
         """
